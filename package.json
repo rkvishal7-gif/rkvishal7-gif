@@ -11,14 +11,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rkvishal7-gif/Vishal.git"
+    "url": "git+https://github.com/rkvishal7-gif/rkvishal7-gif.git"
   },
   "keywords": [],
   "type": "module",
   "bugs": {
-    "url": "https://github.com/rkvishal7-gif/Vishal/issues"
+    "url": "https://github.com/rkvishal7-gif/rkvishal7-gif/issues"
   },
-  "homepage": "https://github.com/rkvishal7-gif/Vishal#readme",
+  "homepage": "https://github.com/rkvishal7-gif/rkvishal7-gif#readme",
   "private": true,
   "dependencies": {
     "@fontsource/jetbrains-mono": "6.0.1",
