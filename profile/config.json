@@ -1,0 +1,190 @@
+{
+  "username": "rkvishal7-gif",
+  "shortName": "Vishal",
+  "fullName": "VISHAL RK",
+  "role": "AWS Cloud and DevOps engineer who builds and automates cloud infrastructure.",
+  "location": "Chennai, India",
+  "avatar": "profile/assets/avatar.jpg",
+  "avatarBackground": "auto",
+  "coreSkills": [
+    { "name": "Linux", "percent": 32 },
+    { "name": "Shell", "percent": 28 },
+    { "name": "Dockerfile", "percent": 15 },
+    { "name": "YAML", "percent": 14 },
+    { "name": "Python", "percent": 11 }
+  ],
+  "palette": {
+    "light": {
+      "card": "#F3F8F7",
+      "border": "#D2E3DF",
+      "text": "#102424",
+      "secondary": "#4F6B6A",
+      "badgeBg": "#E1EFEC",
+      "badgeText": "#1C5A55",
+      "squares": [
+        "#E1EEEC",
+        "#B1DDD5",
+        "#5FBDB1",
+        "#1D9186",
+        "#0D5C57"
+      ],
+      "portrait": [
+        "#E1EEEC",
+        "#C8E6E0",
+        "#94D1C5",
+        "#5AB7A9",
+        "#299387",
+        "#146F68",
+        "#0C4B47",
+        "#072D2C"
+      ],
+      "streak": "#0A7C72",
+      "streakGlow": "#2BB5A6"
+    },
+    "dark": {
+      "card": "#0B1516",
+      "border": "#1B3033",
+      "text": "#EDF7F6",
+      "secondary": "#86A6A5",
+      "badgeBg": "#142729",
+      "badgeText": "#7EE0D0",
+      "squares": [
+        "#152426",
+        "#104041",
+        "#18706E",
+        "#27A89B",
+        "#6EE2D0"
+      ],
+      "portrait": [
+        "#152426",
+        "#103435",
+        "#155151",
+        "#1C7774",
+        "#289F96",
+        "#4CC5B8",
+        "#80DFD1",
+        "#C4F3EA"
+      ],
+      "streak": "#52E5CE",
+      "streakGlow": "#A8F6E8"
+    }
+  },
+  "about": [
+    {
+      "message": "building my animated GitHub profile README",
+      "date": "today"
+    },
+    {
+      "message": "earned my AI Native certificate",
+      "date": "2026"
+    },
+    {
+      "message": "deployed a ChatGPT-style app built with Emergent on a server",
+      "date": "2026"
+    },
+    {
+      "message": "built and shipped a web app using Lovable",
+      "date": "2026"
+    },
+    {
+      "message": "learning Git, GitHub Actions and CI/CD",
+      "date": "this week"
+    },
+    {
+      "message": "shipped a Git practice repo with rebase and merge conflict screenshots",
+      "date": "last month"
+    },
+    {
+      "message": "started my cloud and DevOps journey",
+      "date": "2026"
+    }
+  ],
+  "stack": [
+    { "name": "EC2", "icon": "custom:ec2" },
+    { "name": "S3", "icon": "custom:s3" },
+    { "name": "IAM", "icon": "custom:iam" },
+    { "name": "VPC", "icon": "custom:vpc" },
+    { "name": "ELB", "icon": "custom:elb" },
+    { "name": "CloudTrail", "icon": "custom:cloudtrail" },
+    { "name": "CloudWatch", "icon": "custom:cloudwatch" },
+    { "name": "Linux", "icon": "linux" },
+    { "name": "Bash", "icon": "gnubash" },
+    { "name": "Git", "icon": "git" },
+    { "name": "GitHub Actions", "icon": "githubactions" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Kubernetes", "icon": "kubernetes" },
+    { "name": "Grafana", "icon": "grafana" },
+    { "name": "Prometheus", "icon": "prometheus" },
+    { "name": "Splunk", "icon": "splunk" }
+  ],
+  "projects": [
+    {
+      "name": "Git-And-Github-Actions",
+      "url": "https://github.com/rkvishal7-gif/Git-And-Github-Actions",
+      "description": "Hands-on Git workflows and GitHub Actions practice on Amazon Linux EC2.",
+      "language": "Shell",
+      "tags": ["Git", "Actions", "EC2"]
+    },
+    {
+      "name": "AWS-Relational-Database-Service",
+      "url": "https://github.com/rkvishal7-gif/AWS-Relational-Database-Service",
+      "description": "Overview and setup guide comparing MySQL on EC2 with Amazon RDS.",
+      "language": "Markdown",
+      "tags": ["AWS", "RDS", "MySQL"]
+    },
+    {
+      "name": "cloud-quiz-compass",
+      "url": "https://github.com/rkvishal7-gif/cloud-quiz-compass",
+      "description": "Interactive web app for practicing random AWS certification questions.",
+      "language": "TypeScript",
+      "tags": ["AWS", "Quiz", "Web"]
+    },
+    {
+      "name": "Docker_learn",
+      "url": "https://github.com/rkvishal7-gif/Docker_learn",
+      "description": "Containerization exercises and Python application experiments with Docker.",
+      "language": "Python",
+      "tags": ["Docker", "Containers", "Python"]
+    },
+    {
+      "name": "Lovable Web App",
+      "url": "https://github.com/rkvishal7-gif",
+      "description": "AI-assisted web app built and iterated using Lovable.",
+      "language": "HTML",
+      "tags": ["Lovable", "AI Native", "Web"]
+    },
+    {
+      "name": "Emergent Chat App",
+      "url": "https://github.com/rkvishal7-gif",
+      "description": "ChatGPT-style app built with Emergent and deployed on a server.",
+      "language": "Python",
+      "tags": ["Emergent", "Server", "AI"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@rkvishal7",
+      "url": "https://instagram.com/rkvishal7-gif",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "handle": "rkvishal7-gif",
+      "url": "https://github.com/rkvishal7-gif",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "rk-vishal",
+      "url": "https://www.linkedin.com/in/rk-vishal-a40b80264",
+      "icon": "custom:linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "rkvishal75@gmail.com",
+      "url": "mailto:rkvishal75@gmail.com",
+      "icon": "custom:email"
+    }
+  ]
+}
