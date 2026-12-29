@@ -140,10 +140,10 @@ function buildHtml(config) {
       color: #6ee2d0;
     }
     .stack {
-      padding: 24px 32px 32px;
+      padding: 16px 24px 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 4px;
     }
     .row {
       display: flex;

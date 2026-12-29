@@ -360,8 +360,8 @@ async function renderAboutCard(config, theme) {
   const W = 1280;
   const commits = config.about ?? [];
   const rowPitch = commits.length >= 6 ? 42 : 48;
-  const firstY = 100;
-  const H = Math.max(240, firstY + commits.length * rowPitch + 12);
+  const firstY = 98;
+  const H = Math.max(220, firstY + commits.length * rowPitch - 14);
   const lastY = firstY + (commits.length - 1) * rowPitch;
 
   const branchX = 58;
@@ -458,8 +458,8 @@ async function renderStackCard(config, theme) {
   const gap = 12;
   const tileW = (W - padX * 2 - gap * (cols - 1)) / cols;
   const tileH = 110;
-  const startY = 74;
-  const H = startY + rows * tileH + (rows - 1) * gap + 34;
+  const startY = 70;
+  const H = startY + rows * tileH + (rows - 1) * gap + 24;
 
   const tiles = items.map((item, i) => {
     const r = Math.floor(i / cols);
@@ -950,7 +950,7 @@ async function renderStreakCard(calendar, theme, isSample) {
 // ---------------------------------------------------------------------------
 async function renderProjectsHeading(config, theme) {
   const W = 1280;
-  const H = 68;
+  const H = 56;
   const count = config.projects?.length ?? 0;
   const rightText = `${count} repositories · select any card to open →`;
 
@@ -964,14 +964,14 @@ async function renderProjectsHeading(config, theme) {
   `;
 
   const body = `
-    <g transform="translate(44, 24)">
+    <g transform="translate(44, 18)">
       <rect class="mp" style="animation-delay:0s" x="0" y="0" width="9" height="9" rx="2" fill="${theme.squares[2]}"/>
       <rect class="mp" style="animation-delay:0.15s" x="12" y="0" width="9" height="9" rx="2" fill="${theme.squares[4]}"/>
       <rect class="mp" style="animation-delay:0.3s" x="0" y="12" width="9" height="9" rx="2" fill="${theme.squares[3]}"/>
       <rect class="mp" style="animation-delay:0.45s" x="12" y="12" width="9" height="9" rx="2" fill="${theme.squares[1]}"/>
     </g>
-    <text class="t" x="78" y="40" font-size="15" font-weight="700" fill="${theme.text}" letter-spacing="1.2">SELECTED PROJECTS</text>
-    <text class="t" x="${W - 44}" y="40" text-anchor="end" font-size="12.5" fill="${theme.secondary}">${esc(rightText)}</text>
+    <text class="t" x="78" y="34" font-size="15" font-weight="700" fill="${theme.text}" letter-spacing="1.2">SELECTED PROJECTS</text>
+    <text class="t" x="${W - 44}" y="34" text-anchor="end" font-size="12.5" fill="${theme.secondary}">${esc(rightText)}</text>
   `;
 
   return wrapSvg({
@@ -988,7 +988,7 @@ async function renderProjectsHeading(config, theme) {
 
 async function renderProjectCard(project, index, theme, mode) {
   const W = 630;
-  const H = 198;
+  const H = 178;
   const langColorMap = mode === 'dark'
     ? { Shell: '#6EE2D0', Markdown: '#86B8C7', TypeScript: '#74B9FF', Python: '#FFE082', JavaScript: '#F7DC6F', HTML: '#FF9E80' }
     : { Shell: '#157A72', Markdown: '#4B6F7E', TypeScript: '#2B6CB0', Python: '#9B7500', JavaScript: '#9A7D0A', HTML: '#C05621' };
@@ -1006,8 +1006,8 @@ async function renderProjectCard(project, index, theme, mode) {
     const width = Math.max(48, label.length * 7.6 + 18);
     tagCursor -= width;
     tagSvgs.push(`
-      <rect x="${tagCursor.toFixed(1)}" y="142" width="${width.toFixed(1)}" height="24" rx="6" fill="${theme.badgeBg}" stroke="${theme.border}" stroke-width="1"/>
-      <text class="t" x="${(tagCursor + width / 2).toFixed(1)}" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="${theme.badgeText}">${esc(label)}</text>
+      <rect x="${tagCursor.toFixed(1)}" y="129" width="${width.toFixed(1)}" height="24" rx="6" fill="${theme.badgeBg}" stroke="${theme.border}" stroke-width="1"/>
+      <text class="t" x="${(tagCursor + width / 2).toFixed(1)}" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="${theme.badgeText}">${esc(label)}</text>
     `);
     tagCursor -= 8;
   }
@@ -1027,26 +1027,26 @@ async function renderProjectCard(project, index, theme, mode) {
   const body = `
     <g class="p-content">
       <!-- Top strip accent -->
-      <rect x="40" y="34" width="14" height="14" rx="3.5" fill="${theme.squares[3]}"/>
-      <rect x="44" y="38" width="6" height="6" rx="1.2" fill="${theme.card}"/>
-      <text class="t" x="64" y="47" font-size="${titleSize}" font-weight="700" fill="${theme.text}">${esc(project.name)}</text>
+      <rect x="40" y="26" width="14" height="14" rx="3.5" fill="${theme.squares[3]}"/>
+      <rect x="44" y="30" width="6" height="6" rx="1.2" fill="${theme.card}"/>
+      <text class="t" x="64" y="39" font-size="${titleSize}" font-weight="700" fill="${theme.text}">${esc(project.name)}</text>
 
       <!-- Corner arrow button -->
-      <rect x="${W - 72}" y="28" width="32" height="28" rx="7" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
-      <text class="t" x="${W - 56}" y="47" text-anchor="middle" font-size="15" font-weight="700" fill="${theme.squares[4]}">↗</text>
+      <rect x="${W - 72}" y="20" width="32" height="28" rx="7" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
+      <text class="t" x="${W - 56}" y="39" text-anchor="middle" font-size="15" font-weight="700" fill="${theme.squares[4]}">↗</text>
 
-      <line x1="40" y1="68" x2="${W - 40}" y2="68" stroke="${theme.border}" stroke-width="1"/>
+      <line x1="40" y1="58" x2="${W - 40}" y2="58" stroke="${theme.border}" stroke-width="1"/>
 
       ${descLines
         .map(
           (line, idx) =>
-            `<text class="t" x="40" y="${96 + idx * 24}" font-size="13.5" fill="${theme.secondary}">${esc(line)}</text>`
+            `<text class="t" x="40" y="${85 + idx * 24}" font-size="13.5" fill="${theme.secondary}">${esc(line)}</text>`
         )
         .join('\n      ')}
 
       <!-- Footer metadata -->
-      <rect x="40" y="147" width="12" height="12" rx="3" fill="${langColor}"/>
-      <text class="t" x="60" y="158" font-size="12.5" font-weight="700" fill="${theme.text}">${esc(project.language)}</text>
+      <rect x="40" y="134" width="12" height="12" rx="3" fill="${langColor}"/>
+      <text class="t" x="60" y="145" font-size="12.5" font-weight="700" fill="${theme.text}">${esc(project.language)}</text>
       ${tagSvgs.join('')}
     </g>
   `;
@@ -1064,11 +1064,11 @@ async function renderProjectCard(project, index, theme, mode) {
 }
 
 // ---------------------------------------------------------------------------
-// 8. LINK BUTTON CARDS (300 x 84, row of 4 at 23%)
+// 8. LINK BUTTON CARDS (300 x 68, row of 4 at 23%)
 // ---------------------------------------------------------------------------
 async function renderLinkCard(link, index, theme) {
   const W = 300;
-  const H = 84;
+  const H = 68;
   const handle =
     link.handle.length > 22 ? link.handle.slice(0, 21) + '…' : link.handle;
   const handleFontSize = handle.length > 16 ? 10.6 : 11.5;
@@ -1088,16 +1088,16 @@ async function renderLinkCard(link, index, theme) {
   `;
 
   const body = `
-    <rect x="18" y="18" width="48" height="48" rx="11" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
+    <rect x="18" y="10" width="48" height="48" rx="11" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
     ${renderIconSvg(link.icon, {
       x: 30,
-      y: 30,
+      y: 22,
       size: 24,
       color: theme.squares[4],
     })}
-    <text class="t" x="80" y="38" font-size="15" font-weight="700" fill="${theme.text}">${esc(link.label)}</text>
-    <text class="t" x="80" y="57" font-size="${handleFontSize}" fill="${theme.secondary}">${esc(handle)}</text>
-    <rect class="lk-dot" x="${W - 30}" y="22" width="10" height="10" rx="2.5" fill="${theme.squares[3]}"/>
+    <text class="t" x="80" y="31" font-size="15" font-weight="700" fill="${theme.text}">${esc(link.label)}</text>
+    <text class="t" x="80" y="50" font-size="${handleFontSize}" fill="${theme.secondary}">${esc(handle)}</text>
+    <rect class="lk-dot" x="${W - 30}" y="14" width="10" height="10" rx="2.5" fill="${theme.squares[3]}"/>
   `;
 
   return wrapSvg({
@@ -1113,16 +1113,16 @@ async function renderLinkCard(link, index, theme) {
 }
 
 // ---------------------------------------------------------------------------
-// 9. FOOTER CARD (1280 x 96)
+// 9. FOOTER CARD (1280 x 66)
 // ---------------------------------------------------------------------------
 async function renderFooterCard(theme) {
   const W = 1280;
-  const H = 96;
+  const H = 66;
   const totalSquares = 28;
   const startX = 356;
   const pitch = 20;
   const sq = 14;
-  const barY = 41;
+  const barY = 26;
 
   const barSquares = [];
   for (let i = 0; i < totalSquares; i++) {
@@ -1159,13 +1159,13 @@ async function renderFooterCard(theme) {
   `;
 
   const body = `
-    <text class="t" x="44" y="53" font-size="14.5" font-weight="700" fill="${theme.squares[3]}">$</text>
-    <text class="t" x="62" y="53" font-size="14.5" font-weight="700" fill="${theme.text}">git push origin main</text>
+    <text class="t" x="44" y="38" font-size="14.5" font-weight="700" fill="${theme.squares[3]}">$</text>
+    <text class="t" x="62" y="38" font-size="14.5" font-weight="700" fill="${theme.text}">git push origin main</text>
     ${barSquares.join('\n    ')}
     <g class="f-status">
-      <rect x="1032" y="40" width="16" height="16" rx="4" fill="${theme.squares[4]}"/>
-      <path d="M1036 48l3 3 5.5-5.5" fill="none" stroke="${theme.card}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <text class="t" x="${W - 44}" y="53" text-anchor="end" font-size="14" font-weight="700" fill="${theme.squares[4]}">Everything up-to-date</text>
+      <rect x="1032" y="25" width="16" height="16" rx="4" fill="${theme.squares[4]}"/>
+      <path d="M1036 33l3 3 5.5-5.5" fill="none" stroke="${theme.card}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="t" x="${W - 44}" y="38" text-anchor="end" font-size="14" font-weight="700" fill="${theme.squares[4]}">Everything up-to-date</text>
     </g>
   `;
 
@@ -1189,59 +1189,35 @@ function buildReadme(config) {
   const proj = config.projects ?? [];
   const links = config.links ?? [];
 
-  const projectRows = [];
-  for (let i = 0; i < proj.length; i += 2) {
-    const a = proj[i];
-    const b = proj[i + 1];
-    const linkA = `<a href="${esc(a.url)}">\n${buildPicture(`project-${i + 1}`, `${a.name} — ${a.description}`, '49%')}\n</a>`;
-    const linkB = b
-      ? `\n<a href="${esc(b.url)}">\n${buildPicture(`project-${i + 2}`, `${b.name} — ${b.description}`, '49%')}\n</a>`
-      : '';
-    projectRows.push(`<p align="center">\n${linkA}${linkB}\n</p>`);
-  }
+  const projectItems = proj
+    .map(
+      (p, i) =>
+        `<a href="${esc(p.url)}">${buildPicture(`project-${i + 1}`, `${p.name} — ${p.description}`, '49%')}</a>`
+    )
+    .join('');
 
-  const linkButtons = links
+  const linkItems = links
     .map(
       (link) =>
-        `<a href="${esc(link.url)}">\n${buildPicture(`link-${slugify(link.label)}`, `${link.label} (${link.handle})`, '23%')}\n</a>`
+        `<a href="${esc(link.url)}">${buildPicture(`link-${slugify(link.label)}`, `${link.label} (${link.handle})`, '23%')}</a>`
     )
-    .join('\n');
+    .join('');
 
-  return `<p align="center">
-${buildPicture('header', `${config.shortName} — ${config.role}`, '100%')}
-</p>
+  // Keep every card inside one <p> with zero blank lines so GitHub adds no paragraph margins
+  const content = [
+    buildPicture('header', `${config.shortName} — ${config.role}`, '100%'),
+    buildPicture('about', `About ${config.shortName} as a git log graph`, '100%'),
+    buildPicture('stack', `Tech stack: ${(config.stack ?? []).map((s) => s.name).join(', ')}`, '100%'),
+    buildPicture('stats', `GitHub stats for ${config.username}`, '49%') +
+      buildPicture('languages', `Core skills: ${(config.coreSkills ?? []).map((s) => s.name).join(', ')}`, '49%'),
+    buildPicture('streak', `Contribution graph and streak for ${config.username}`, '100%'),
+    buildPicture('projects-heading', 'Selected projects heading', '100%'),
+    projectItems,
+    linkItems,
+    buildPicture('footer', 'git push origin main — Everything up-to-date', '100%'),
+  ].join('');
 
-<p align="center">
-${buildPicture('about', `About ${config.shortName} as a git log graph`, '100%')}
-</p>
-
-<p align="center">
-${buildPicture('stack', `Tech stack: ${(config.stack ?? []).map((s) => s.name).join(', ')}`, '100%')}
-</p>
-
-<p align="center">
-${buildPicture('stats', `GitHub stats for ${config.username}`, '49%')}
-${buildPicture('languages', `Core skills: ${(config.coreSkills ?? []).map((s) => s.name).join(', ')}`, '49%')}
-</p>
-
-<p align="center">
-${buildPicture('streak', `Contribution graph and streak for ${config.username}`, '100%')}
-</p>
-
-<p align="center">
-${buildPicture('projects-heading', 'Selected projects heading', '100%')}
-</p>
-
-${projectRows.join('\n\n')}
-
-<p align="center">
-${linkButtons}
-</p>
-
-<p align="center">
-${buildPicture('footer', 'git push origin main — Everything up-to-date', '100%')}
-</p>
-`;
+  return `<p align="center">${content}</p>\n`;
 }
 
 function slugify(value) {
