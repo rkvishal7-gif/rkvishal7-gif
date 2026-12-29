@@ -1182,11 +1182,9 @@ async function renderFooterCard(theme) {
 }
 
 function buildPicture(name, alt, width = '100%') {
-  return `<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg">
-  <img alt="${esc(alt)}" src="profile/cards/${name}-dark.svg" width="${width}">
-</picture>`;
+  // Using #gh-*-mode-only fragments so cards follow GitHub's data-color-mode theme toggle
+  // even when the visitor's OS appearance differs (workaround for GitHub's <themed-picture> bug).
+  return `<img alt="${esc(alt)}" src="profile/cards/${name}-dark.svg#gh-dark-mode-only" width="${width}"><img alt="${esc(alt)}" src="profile/cards/${name}-light.svg#gh-light-mode-only" width="${width}">`;
 }
 
 function buildReadme(config) {
