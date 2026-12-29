@@ -457,7 +457,7 @@
 
     <!-- Right metrics -->
     <text class="t" x="936" y="94" font-size="11" font-weight="700" fill="#86A6A5" letter-spacing="0.8">TOTAL CONTRIBUTIONS</text>
-    <text class="t" x="936" y="122" font-size="25" font-weight="700" fill="#EDF7F6">65</text>
+    <text class="t" x="936" y="122" font-size="25" font-weight="700" fill="#EDF7F6">66</text>
     <text class="t" x="936" y="139" font-size="11" fill="#86A6A5">Dec 30, 2025 – Dec 29, 2026</text>
     <line x1="936" y1="152" x2="1236" y2="152" stroke="#1B3033" stroke-width="1"/>
 
