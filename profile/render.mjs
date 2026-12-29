@@ -1182,9 +1182,7 @@ async function renderFooterCard(theme) {
 }
 
 function buildPicture(name, alt, width = '100%') {
-  // Using #gh-*-mode-only fragments so cards follow GitHub's data-color-mode theme toggle
-  // even when the visitor's OS appearance differs (workaround for GitHub's <themed-picture> bug).
-  return `<img alt="${esc(alt)}" src="profile/cards/${name}-dark.svg#gh-dark-mode-only" width="${width}"><img alt="${esc(alt)}" src="profile/cards/${name}-light.svg#gh-light-mode-only" width="${width}">`;
+  return `<img alt="${esc(alt)}" src="profile/cards/${name}-dark.svg" width="${width}">`;
 }
 
 function buildReadme(config) {
@@ -1275,7 +1273,7 @@ async function main() {
     await writeFile(filePath, svg, 'utf8');
   }
 
-  for (const mode of ['light', 'dark']) {
+  for (const mode of ['dark']) {
     const theme = config.palette[mode];
     await save(`header-${mode}`, await renderHeaderCard(config, theme, mode, portrait));
     await save(`about-${mode}`, await renderAboutCard(config, theme));

@@ -66,18 +66,17 @@ function buildHtml(config) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${config.shortName} — GitHub Profile README Preview</title>
+  <title>${config.shortName} — GitHub Profile README Preview (Dark)</title>
   <style>
-    :root { color-scheme: light dark; }
+    :root { color-scheme: dark; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 28px 20px 60px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      background: #e9efee;
-      color: #102424;
+      background: #070d0e;
+      color: #edf7f6;
     }
-    body.view-dark { background: #070d0e; color: #edf7f6; }
     .toolbar {
       max-width: 900px;
       margin: 0 auto 24px;
@@ -92,26 +91,18 @@ function buildHtml(config) {
       font-size: 16px;
       font-weight: 600;
     }
-    .btns { display: flex; gap: 8px; }
-    button {
-      border: 1px solid #b9cfcb;
-      background: #ffffff;
-      color: #102424;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 13px;
+    .badge {
+      font-size: 12px;
       font-weight: 600;
-      cursor: pointer;
-    }
-    button.active {
-      background: #0d5c57;
-      border-color: #0d5c57;
-      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #1b3033;
+      background: #0b1516;
+      color: #6ee2d0;
     }
     .canvas {
       display: flex;
       flex-direction: column;
-      gap: 32px;
       align-items: center;
     }
     .gh-readme {
@@ -119,14 +110,10 @@ function buildHtml(config) {
       max-width: 896px;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid #d0d7de;
-      background: #ffffff;
-      box-shadow: 0 10px 30px rgba(10, 30, 30, 0.08);
-    }
-    .gh-readme.dark {
+      border: 1px solid #30363d;
       background: #0d1117;
-      border-color: #30363d;
       color: #e6edf3;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
     .gh-bar {
       display: flex;
@@ -135,28 +122,20 @@ function buildHtml(config) {
       padding: 12px 18px;
       font-size: 13px;
       font-weight: 600;
-      border-bottom: 1px solid #d0d7de;
-      background: #f6f8fa;
-    }
-    .gh-readme.dark .gh-bar {
+      border-bottom: 1px solid #30363d;
       background: #161b22;
-      border-bottom-color: #30363d;
     }
     .dot {
       width: 10px;
       height: 10px;
       border-radius: 3px;
-      background: #1d9186;
+      background: #27a89b;
     }
     .mode-pill {
       margin-left: auto;
       font-size: 11px;
       padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(29, 145, 134, 0.14);
-      color: #0d5c57;
-    }
-    .gh-readme.dark .mode-pill {
       background: rgba(110, 226, 208, 0.14);
       color: #6ee2d0;
     }
@@ -178,34 +157,16 @@ function buildHtml(config) {
     .row.links { gap: 2%; }
     .row.links > a { width: 23%; display: block; }
     .row.links a img { width: 100%; display: block; }
-    .mode-wrap { width: 100%; display: flex; justify-content: center; }
-    .mode-wrap.hidden { display: none; }
-    .gh-readme.light { color: #102424; }
   </style>
 </head>
 <body>
   <div class="toolbar">
     <h1>GitHub Profile README Preview (896px width)</h1>
-    <div class="btns">
-      <button id="btn-both" class="active" onclick="setMode('both')">Light &amp; Dark</button>
-      <button id="btn-light" onclick="setMode('light')">Light</button>
-      <button id="btn-dark" onclick="setMode('dark')">Dark</button>
-    </div>
+    <span class="badge">Dark theme only</span>
   </div>
   <main class="canvas">
-    <div id="wrap-light" class="mode-wrap">${renderSection('light')}</div>
-    <div id="wrap-dark" class="mode-wrap">${renderSection('dark')}</div>
+    ${renderSection('dark')}
   </main>
-  <script>
-    function setMode(mode) {
-      document.getElementById('wrap-light').classList.toggle('hidden', mode === 'dark');
-      document.getElementById('wrap-dark').classList.toggle('hidden', mode === 'light');
-      document.body.classList.toggle('view-dark', mode === 'dark');
-      for (const m of ['both', 'light', 'dark']) {
-        document.getElementById('btn-' + m).classList.toggle('active', m === mode);
-      }
-    }
-  </script>
 </body>
 </html>`;
 }
